@@ -1,0 +1,15 @@
+services:
+  server:
+    build:
+      context: .
+    image: begasep-server
+    ports:
+      - "2222:2222"
+    networks:
+      - begasep_net
+    restart: unless-stopped
+
+networks:
+  begasep_net:
+    driver: bridge
+    enable_ipv6: true
