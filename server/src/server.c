@@ -282,8 +282,8 @@ static void server_run(config_t *cfg) {
         struct signalfd_siginfo si;
         read(sfd, &si, sizeof(si));
         log_info("Received signal: %u, shutting down cleanly", si.ssi_signo);
-        for (int i = 0; i < cfg->num_client; i++) {
-          client_t *c = client_get(i);
+        for (int j = 0; j < cfg->num_client; j++) {
+          client_t *c = client_get(j);
           if (c)
             close(c->fd);
         }
